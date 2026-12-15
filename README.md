@@ -1,10 +1,10 @@
-![Recallium: institutional engineering memory for humans and AI coding agents](images/recallium-banner.png)
+![Recallium: one memory for your coding agents and your team](images/recallium-banner.png)
 
 # Recallium
 
-**Institutional engineering memory for humans and AI agents.**
+**One memory for your coding agents and your team.**
 
-Your code remembers what changed. Recallium remembers why.
+Persistent memory for Claude Code, Codex, Cursor and GitHub Copilot, served as an MCP memory server. The decisions, fixes and rules your agents work out are kept with their files and commits, and shared with the teammates you choose. Your code remembers what changed. Recallium remembers why.
 
 [![Website](https://img.shields.io/badge/recallium.ai-website-0a7cff)](https://recallium.ai)
 [![Docs](https://img.shields.io/badge/docs.recallium.ai-documentation-0a7cff)](https://docs.recallium.ai)
@@ -13,16 +13,29 @@ Your code remembers what changed. Recallium remembers why.
 [![LongMemEval-S](https://img.shields.io/badge/LongMemEval--S-99.8%25%20hit%4010-2ea44f)](https://recallium.ai/benchmarks)
 [![License](https://img.shields.io/badge/community%20edition-ELv2-orange)](LICENSE)
 
+| At a glance | |
+|---|---|
+| What it is | Persistent, shared memory for coding agents and the engineers beside them, served over MCP |
+| Agents | Claude Code, Codex, Cursor, GitHub Copilot, VS Code, Claude Desktop, OpenCode, Cline and 60+ MCP clients |
+| How memory is captured | Your agent saves decisions, root causes, fixes and rules through Recallium's MCP tools as the work lands, guided by the instructions the installer adds. Hooks send edit metadata (file paths, hashes, branch and commit) so each memory links to its files and commit. Source file contents are never sent. It does not record whole sessions. |
+| Where it is stored | Recallium Cloud, hosted on Google Cloud; or the self-hosted community edition on Docker, on your own machine |
+| Sharing | Personal by default. On Starter and Pro you share a project (one repository) with your team, and every teammate's agent reads and writes the same memory. Roles: Owner, Co-owner, Member, Viewer |
+| Install | `npx -y recallium@latest install` connects every agent on the machine |
+| Pricing | Cloud Free; Starter and Pro priced per engineer with a three-month free trial, no card; community edition free to self-host |
+| Retrieval | 99.8% hit@10 on LongMemEval-S, [protocol published](https://recallium.ai/benchmarks) |
+
 - [What Recallium is](#what-recallium-is)
 - [Serving memory vs. engineering memory](#serving-memory-vs-engineering-memory)
 - [How it works](#how-it-works)
 - [Install](#install)
 - [Use it from your coding agent](#use-it-from-your-coding-agent)
 - [Projects and workstreams](#projects-and-workstreams)
+- [Teams and roles](#teams-and-roles)
 - [Memory across the software lifecycle](#memory-across-the-software-lifecycle)
 - [Supported coding agents and IDEs](#supported-coding-agents-and-ides)
 - [Where it helps](#where-it-helps)
 - [Rules files and Recallium](#rules-files-and-recallium)
+- [How it compares](#how-it-compares)
 - [Retrieval](#retrieval)
 - [Privacy and data handling](#privacy-and-data-handling)
 - [Pricing](#pricing)
@@ -100,7 +113,7 @@ The installer detects the installed agents, signs you in once, shows its plan an
 
 Use `--dry-run` on install or uninstall to preview the affected files first. The installer and uninstaller preserve configuration entries they do not own.
 
-Recallium Cloud is in a closed pilot. Join the waitlist at [recallium.ai/waitlist](https://recallium.ai/waitlist); pilot code holders join at [app.recallium.ai/pilot/join](https://app.recallium.ai/pilot/join).
+Recallium Cloud is open: [sign up](https://app.recallium.ai/sign-up) and start on Cloud Free, or on Starter or Pro with a three-month free trial and no card. See [Pricing](#pricing).
 
 Read more: [Quickstart](https://docs.recallium.ai/quickstart) · [CLI reference](https://docs.recallium.ai/reference/cli) · [Install options](https://docs.recallium.ai/reference/cli#install-options) · [Remove Recallium](https://docs.recallium.ai/reference/cli#remove-recallium) · [Prerequisites and troubleshooting](https://docs.recallium.ai/guides/troubleshooting) · per-client setup for [Claude Code](https://docs.recallium.ai/guides/configure-ides/claude-code), [Codex](https://docs.recallium.ai/guides/configure-ides/codex), [Cursor](https://docs.recallium.ai/guides/configure-ides/cursor), [GitHub Copilot](https://docs.recallium.ai/guides/configure-ides/github-copilot), [VS Code](https://docs.recallium.ai/guides/configure-ides/vs-code) and [Claude Desktop](https://docs.recallium.ai/guides/configure-chat-apps/claude-desktop).
 
@@ -138,11 +151,26 @@ Read more: [Prompt cheat sheet](https://docs.recallium.ai/guides/prompt-cheat-sh
 | Memory | What did we decide, learn, fix or prove? |
 | Task | What action still needs to happen? |
 
-A **project** is the organization and access boundary. It usually maps to a repository; Recallium derives the name from the enclosing Git repository, and a clone can be mapped to an existing project with `git config --local recallium.projectName payments-platform`. Context from one project does not leak into another the user cannot access. Related projects can be linked as siblings or as parent and child while each keeps its own boundary.
+A **project** is the unit of scope and access. It usually maps to a repository; Recallium derives the name from the enclosing Git repository, and a clone can be mapped to an existing project with `git config --local recallium.projectName payments-platform`. Context from one project does not leak into another the user cannot access. Related projects can be linked as siblings or as parent and child while each keeps its own boundary.
 
 A **workstream** is a named effort inside a project, such as `oauth-migration` or `checkout-reliability`. It groups the decisions, designs, fixes and checkpoints that explain one journey, and moves through `planned`, `active`, `shipped` or `abandoned`. Another session loads the workstream and sees its constraints, decisions and latest progress together.
 
 Read more: [Projects and workstreams](https://docs.recallium.ai/concepts/projects-and-workstreams) · [Map a repository to an existing project](https://docs.recallium.ai/concepts/projects-and-workstreams#map-a-repository-to-an-existing-project) · [When to create a workstream](https://docs.recallium.ai/concepts/projects-and-workstreams#when-to-create-a-workstream).
+
+## Teams and roles
+
+A team is the engineers whose agents share memory. A project you connect starts in your personal space, visible only to you. Share it with a team for reading, or for reading and writing, and every teammate's agent in Claude Code, Codex, Cursor or Copilot works from the same memory.
+
+| Role | What it can do |
+|---|---|
+| Owner | Runs the team: invites and removes members, sets roles, shares projects with the team |
+| Co-owner | The same rights as the owner, so a team never depends on one person |
+| Member | Their agents read and write the team's shared projects. Invites join as Member |
+| Viewer | Their agents read the team's shared projects but write nothing |
+
+Role-based access control (RBAC) decides every read and write on the server, and row-level security in the database backs it. Team sharing is on Starter and Pro, priced per engineer; one engineer can subscribe to either. Cloud Free is one developer with nothing shared.
+
+Read more: [Team memory for coding agents](https://recallium.ai/memory-for-coding-agents#team-access) · [Security and trust](https://recallium.ai/security) · [Access follows the project](https://docs.recallium.ai/concepts/how-recallium-works#access-follows-the-project).
 
 ## Memory across the software lifecycle
 
@@ -191,6 +219,22 @@ Read more: [Use cases](https://recallium.ai/use-cases) · [How we build Recalliu
 
 CLAUDE.md, AGENTS.md, Cursor Rules and Copilot instructions hold standing instructions that one tool loads at the start of a session. They are the right place for those. Recallium holds what the team has learned since: the record agents produce while they work, searched on demand and shared across every tool and teammate. Keep both.
 
+## How it compares
+
+Coding-agent memory comes in different shapes. This table sets Recallium beside the tools teams most often weigh it against. Product details were checked in October 2026 against each project's own pages; follow the links for current terms.
+
+| | Built for | How memory is captured | Where it lives | Shared with a team | License |
+|---|---|---|---|---|---|
+| **Recallium** | Engineering teams and their coding agents | Agents save decisions, fixes and rules through MCP tools; hooks link them to files and commits | Recallium Cloud, or self-hosted Docker | Yes, by project, with roles (Starter and Pro) | Cloud service; community edition ELv2 |
+| [claude-mem](https://github.com/thedotmack/claude-mem) | One developer in Claude Code, also Codex, Gemini, Copilot and OpenCode | Hooks capture each session; an AI model compresses it and injects context later | Your machine (SQLite and Chroma) | No; a team pilot is announced | Apache-2.0 |
+| [Basic Memory](https://basicmemory.com/) | People who want memory they can read as Markdown | The agent writes Markdown notes over MCP | Local Markdown files; optional cloud sync | Shared workspaces on its paid Team and Business plans | AGPL-3.0 |
+| [Mem0](https://mem0.ai/) | AI apps that remember their end users; plugins for Claude Code, Codex, Cursor and OpenCode | Facts and preferences extracted from conversations | Managed platform, or self-hosted | Its Claude Code plugin keeps one pool per repository | Apache-2.0 |
+| [Supermemory](https://supermemory.ai/) | AI apps that remember their users and documents; Claude Code and Cursor plugins | Documents, connector content and conversation memories | Managed service, or MIT open source run locally | Its Claude Code plugin keeps a per-repository container | MIT |
+
+Mem0 and Supermemory are serving memory, built into a product for its users. claude-mem and Basic Memory remember one developer's work well. Recallium is built for the record a whole team's agents share across tools.
+
+Read more: [claude-mem alternatives](https://recallium.ai/vs/claude-mem) · [Mem0 alternatives](https://recallium.ai/vs/mem0) · [Supermemory alternatives](https://recallium.ai/vs/supermemory) · [Nine tools compared](https://recallium.ai/comparisons).
+
 ## Retrieval
 
 On LongMemEval-S, all 500 questions including abstention, Recallium finds the right memory for 499 (99.8% hit@10) and returns 98.6% of relevant sessions, from 3.8 results per question on average. Answer accuracy is 98.4% with a Claude Opus 5.5 reader and 90.2% with the official GPT-4o reader, under the official GPT-4o judge. Reader, judge, depth and dates are published at [recallium.ai/benchmarks](https://recallium.ai/benchmarks). Other vendors' reports use different readers, judges and depths, so they are not a controlled head-to-head ranking.
@@ -205,27 +249,40 @@ Read more: [Privacy and data handling](https://docs.recallium.ai/reference/priva
 
 ## Pricing
 
-Cloud Free: 500 memories a month until December 2026, nothing to run. Cloud Pro: shared team memory, 5,000 memories a month, priced per engineer. [recallium.ai/pricing](https://recallium.ai/pricing).
+| Plan | Price | Memories a month | Team sharing |
+|---|---|---|---|
+| Community | Free, self-hosted on your own machine | No Cloud allowance; runs on your hardware | No |
+| Cloud Free | Free | 250, for one developer | No |
+| Starter | $19.99 per engineer a month; founding price $9.99 for the first year after the trial | 1,000 per engineer | Yes |
+| Pro | $29.99 per engineer a month; founding price $14.99 for the first year after the trial | 2,500 per engineer | Yes, with optional billing admin |
+
+Starter and Pro start with a three-month free trial, no card required. Searching and reading memory never count against the allowance. Full details: [recallium.ai/pricing](https://recallium.ai/pricing).
 
 ## FAQ
 
 ### What is Recallium?
-Institutional engineering memory for humans and AI agents. Decisions, root causes, fixes, constraints and rules captured in one session, in Claude Code, Codex, Cursor, GitHub Copilot or another MCP client, are recalled by every agent and teammate on the project in the next.
+One memory for your coding agents and your team: a persistent MCP memory server for Claude Code, Codex, Cursor and GitHub Copilot. Decisions, root causes, fixes, constraints and rules captured in one session, in Claude Code, Codex, Cursor, GitHub Copilot or another MCP client, are recalled by every agent and teammate on the project in the next.
 
 ### How do I add memory to Claude Code, Codex or Cursor?
 Run `npx -y recallium@latest install`. It detects the agents on your machine, signs you in once and connects each one. Per-client guides are in the [docs](https://docs.recallium.ai/guides/configure-ides).
+
+### Does Recallium record my sessions automatically?
+No. Your agent saves what matters (the decision, the root cause, the fix, the rule) through Recallium's MCP tools as the work lands, guided by the instructions the installer adds. Hooks send edit metadata so each memory links to its files and commit; they never send source file contents. Tools such as claude-mem take the other approach and capture whole sessions.
+
+### Can a team using Claude Code and Cursor share one memory?
+Yes. On Starter and Pro, share a project with your team and every teammate's agent reads and writes the same memory, in Claude Code, Cursor, Codex, Copilot or any MCP client. Roles (Owner, Co-owner, Member, Viewer) decide who writes and who only reads. See [Teams and roles](#teams-and-roles).
 
 ### How is Recallium different from CLAUDE.md or Cursor Rules?
 Rules files are instructions one tool loads at the start of a session. Recallium is the record agents produce while they work, searched on demand and shared across tools and teammates. Most teams keep both.
 
 ### How is Recallium different from Mem0 or Supermemory?
-Mem0 and Supermemory are memory APIs you build into an AI product so it remembers its users; both also ship Claude Code and Cursor plugins. Recallium is memory for the team building the product: it follows how engineering teams work, from design and decisions through debugging and shipping, with workstreams for handoffs, team rules in every session, commits linked to the memories behind them, and teams and role-based access on Recallium Cloud. The long form: [Serving Memory vs. Engineering Memory](https://recallium.ai/blog/serving-memory-vs-engineering-memory).
+Mem0 and Supermemory are memory APIs you build into an AI product so it remembers its users; both also ship Claude Code and Cursor plugins. Recallium is memory for the team building the product: it follows how engineering teams work, from design and decisions through debugging and shipping, with workstreams for handoffs, team rules in every session, commits linked to the memories behind them, and teams and role-based access on Starter and Pro. The long form: [Serving Memory vs. Engineering Memory](https://recallium.ai/blog/serving-memory-vs-engineering-memory).
 
 ### What is an MCP memory server?
 The Model Context Protocol is an open standard for connecting AI agents to tools and data. Recallium is an MCP server for team memory: one endpoint every connected agent reads and writes.
 
 ### Can my team see my personal projects?
-No. Sharing follows the repository. A repository your team connects on Cloud Pro is shared with the team; a repository only you connect stays yours. On Cloud Free nothing is shared.
+No. A project you connect starts in your personal space, visible only to you, until you share it with a team. On Cloud Free nothing is shared.
 
 ### Why is context missing when I switch tools?
 Most missing-context problems across tools are project-scope mismatches. Use the same project name in every connected agent, or [map the clone](https://docs.recallium.ai/concepts/projects-and-workstreams#map-a-repository-to-an-existing-project) to the existing project once.
@@ -272,7 +329,8 @@ Questions about a migration: [support@recallium.ai](mailto:support@recallium.ai)
 |---|---|
 | Website | [recallium.ai](https://recallium.ai) |
 | Why Recallium | [recallium.ai/why-recallium](https://recallium.ai/why-recallium) |
-| Memory for coding agents | [recallium.ai/memory-for-coding-agents](https://recallium.ai/memory-for-coding-agents) |
+| Team memory for coding agents | [recallium.ai/memory-for-coding-agents](https://recallium.ai/memory-for-coding-agents) |
+| Sign up | [app.recallium.ai/sign-up](https://app.recallium.ai/sign-up) |
 | Docs | [docs.recallium.ai](https://docs.recallium.ai) · [index for agents](https://docs.recallium.ai/llms.txt) |
 | Pricing | [recallium.ai/pricing](https://recallium.ai/pricing) |
 | Changelog | [recallium.ai/changelog](https://recallium.ai/changelog) |
