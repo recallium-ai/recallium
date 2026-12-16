@@ -15,7 +15,7 @@ Persistent memory for Claude Code, Codex, Cursor and GitHub Copilot, served as a
 
 | At a glance | |
 |---|---|
-| What it is | Persistent, shared memory for coding agents and the engineers beside them, served over MCP |
+| What it is | Institutional engineering memory for teams and their coding agents: persistent, shared memory served over MCP |
 | Agents | Claude Code, Codex, Cursor, GitHub Copilot, VS Code, Claude Desktop, OpenCode, Cline and 60+ MCP clients |
 | How memory is captured | Your agent saves decisions, root causes, fixes and rules through Recallium's MCP tools as the work lands, guided by the instructions the installer adds. Hooks send edit metadata (file paths, hashes, branch and commit) so each memory links to its files and commit. Source file contents are never sent. It does not record whole sessions. |
 | Where it is stored | Recallium Cloud, hosted on Google Cloud; or the self-hosted community edition on Docker, on your own machine |
@@ -261,7 +261,7 @@ Starter and Pro start with a three-month free trial, no card required. Searching
 ## FAQ
 
 ### What is Recallium?
-One memory for your coding agents and your team: a persistent MCP memory server for Claude Code, Codex, Cursor and GitHub Copilot. Decisions, root causes, fixes, constraints and rules captured in one session, in Claude Code, Codex, Cursor, GitHub Copilot or another MCP client, are recalled by every agent and teammate on the project in the next.
+Institutional engineering memory for teams and their coding agents: a persistent MCP memory server for Claude Code, Codex, Cursor and GitHub Copilot. Decisions, root causes, fixes, constraints and rules captured in one session, in Claude Code, Codex, Cursor, GitHub Copilot or another MCP client, are recalled by every agent and teammate on the project in the next.
 
 ### How do I add memory to Claude Code, Codex or Cursor?
 Run `npx -y recallium@latest install`. It detects the agents on your machine, signs you in once and connects each one. Per-client guides are in the [docs](https://docs.recallium.ai/guides/configure-ides).
