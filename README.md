@@ -17,7 +17,7 @@ Persistent memory for Claude Code, Codex, Cursor and GitHub Copilot, served as a
 |---|---|
 | What it is | Institutional engineering memory for teams and their coding agents: persistent, shared memory served over MCP |
 | Agents | Claude Code, Codex, Cursor, GitHub Copilot, VS Code, Claude Desktop, OpenCode, Cline and 60+ MCP clients |
-| How memory is captured | Your agent saves decisions, root causes, fixes and rules through Recallium's MCP tools as the work lands, guided by the instructions the installer adds. Hooks send edit metadata (file paths, hashes, branch and commit) so each memory links to its files and commit. Source file contents are never sent. It does not record whole sessions. |
+| How memory is captured | Automatically, at the point of creation. The installer adds Recallium's guidance and hooks to each agent, so the agent doing the work saves the decision, the alternatives it rejected, the root cause and the fix as they land, without you asking. Hooks send edit metadata (file paths, hashes, branch and commit) so each memory links to its files and commit. Source file contents are never sent, and whole sessions are not recorded. |
 | Where it is stored | Recallium Cloud, hosted on Google Cloud; or the self-hosted community edition on Docker, on your own machine |
 | Sharing | Personal by default. On Starter and Pro you share a project (one repository) with your team, and every teammate's agent reads and writes the same memory. Roles: Owner, Co-owner, Member, Viewer |
 | Install | `npx -y recallium@latest install` connects every agent on the machine |
@@ -28,7 +28,7 @@ Persistent memory for Claude Code, Codex, Cursor and GitHub Copilot, served as a
 - [Serving memory vs. engineering memory](#serving-memory-vs-engineering-memory)
 - [How it works](#how-it-works)
 - [Install](#install)
-- [Use it from your coding agent](#use-it-from-your-coding-agent)
+- [Steer it from your coding agent (optional)](#steer-it-from-your-coding-agent-optional)
 - [Projects and workstreams](#projects-and-workstreams)
 - [Teams and roles](#teams-and-roles)
 - [Memory across the software lifecycle](#memory-across-the-software-lifecycle)
@@ -82,10 +82,10 @@ Read more: [Serving Memory vs. Engineering Memory](https://recallium.ai/blog/ser
 ![Engineering context that compounds: your team works, Recallium organizes the context by project, workstream and files, and future work resumes from what the team already knows](images/recallium-flow.jpg)
 
 1. **Your team works.** People and agents design, implement, debug, test and review. Decisions and lessons form while the work is fresh.
-2. **Recallium preserves the context.** The useful reasoning stays organized by project, workstream and the files it is about, scoped by project access.
+2. **Your agents capture it as they work.** The agent doing the work saves the reasoning while it still has it, organized by project, workstream and the files it is about, scoped by project access. Nobody has to remember to save.
 3. **Future work starts informed.** Any connected agent retrieves the earlier decisions, warnings and next steps: why was this chosen, what did we try already, what should change next.
 
-You work through normal conversation. Ask your agent to remember a decision, investigate earlier fixes, or leave a continuation point; the integration attaches the context to the right project. Search works by meaning as well as by exact terms and file paths, so you ask the question you need answered instead of remembering a document title.
+**Don't reconstruct engineering knowledge. Capture it at the point of creation.** Recallium doesn't watch your agents and extract what they did afterwards. It is part of their workflow: the installer adds Recallium's guidance and hooks to each agent, so the agent saves what it worked out when it works it out, and checks what the team already settled before it edits a file. You don't manage memory. When you want to steer, say so in plain language, and the integration attaches the context to the right project. Search works by meaning as well as by exact terms and file paths, so you ask the question you need answered instead of remembering a document title.
 
 Read more: [How Recallium works](https://docs.recallium.ai/concepts/how-recallium-works) · [Agents capture on your behalf](https://docs.recallium.ai/concepts/how-recallium-works#agents-capture-on-your-behalf) · [Access follows the project](https://docs.recallium.ai/concepts/how-recallium-works#access-follows-the-project).
 
@@ -117,9 +117,9 @@ Recallium Cloud is open: [sign up](https://app.recallium.ai/sign-up) and start o
 
 Read more: [Quickstart](https://docs.recallium.ai/quickstart) · [CLI reference](https://docs.recallium.ai/reference/cli) · [Install options](https://docs.recallium.ai/reference/cli#install-options) · [Remove Recallium](https://docs.recallium.ai/reference/cli#remove-recallium) · [Prerequisites and troubleshooting](https://docs.recallium.ai/guides/troubleshooting) · per-client setup for [Claude Code](https://docs.recallium.ai/guides/configure-ides/claude-code), [Codex](https://docs.recallium.ai/guides/configure-ides/codex), [Cursor](https://docs.recallium.ai/guides/configure-ides/cursor), [GitHub Copilot](https://docs.recallium.ai/guides/configure-ides/github-copilot), [VS Code](https://docs.recallium.ai/guides/configure-ides/vs-code) and [Claude Desktop](https://docs.recallium.ai/guides/configure-chat-apps/claude-desktop).
 
-## Use it from your coding agent
+## Steer it from your coding agent (optional)
 
-No command syntax. You talk to your agent in plain language and it calls Recallium on its own; send `recallium` by itself when you want the project context loaded again.
+Capture and recall run on their own. These prompts are for when you want to steer: no command syntax, just plain language to your agent. Send `recallium` by itself when you want the project context loaded again.
 
 | You want to | Say this |
 |---|---|
@@ -138,7 +138,7 @@ No command syntax. You talk to your agent in plain language and it calls Recalli
 ![The recallium connector's tools listed in Claude Desktop's connector settings](images/recallium-tools-in-claude-desktop.jpg)
 *The same capabilities in every client: here, the `recallium` connector in Claude Desktop.*
 
-Five moments cover most of the habit: when you start a session, when you finish a piece of work, when you are about to edit a file, when you stop for the day, and when you return after a break. Save one decision, root cause, experiment or procedure at a time, with the reason and the files, while it is fresh.
+The installed guidance covers five moments without prompting: your agent loads the project context when a session starts, saves each piece of work when it lands, checks what the team settled before it edits a file, leaves a continuation point when you stop, and picks it up when you return. Each memory is one decision, root cause, experiment or procedure, with the reason and the files.
 
 Read more: [Prompt cheat sheet](https://docs.recallium.ai/guides/prompt-cheat-sheet) · [Daily workflow](https://docs.recallium.ai/guides/daily-workflow) · [Check context before editing](https://docs.recallium.ai/guides/daily-workflow#check-context-before-editing) · [Search and recall](https://docs.recallium.ai/guides/search-and-recall) · [Search by file](https://docs.recallium.ai/guides/search-and-recall#search-by-file) · [Power-user workflows](https://docs.recallium.ai/guides/power-user-workflows) · [Work across tools and projects](https://docs.recallium.ai/guides/multi-tool-and-project) · [Five rules for effective memory](https://docs.recallium.ai/guides/five-rules).
 
@@ -225,7 +225,7 @@ Coding-agent memory comes in different shapes. This table sets Recallium beside 
 
 | | Built for | How memory is captured | Where it lives | Shared with a team | License |
 |---|---|---|---|---|---|
-| **Recallium** | Engineering teams and their coding agents | Agents save decisions, fixes and rules through MCP tools; hooks link them to files and commits | Recallium Cloud, or self-hosted Docker | Yes, by project, with roles (Starter and Pro) | Cloud service; community edition ELv2 |
+| **Recallium** | Engineering teams and their coding agents | Automatic: the working agent saves decisions, fixes and rules as they land; hooks link them to files and commits | Recallium Cloud, or self-hosted Docker | Yes, by project, with roles (Starter and Pro) | Cloud service; community edition ELv2 |
 | [claude-mem](https://github.com/thedotmack/claude-mem) | One developer in Claude Code, also Codex, Gemini, Copilot and OpenCode | Hooks capture each session; an AI model compresses it and injects context later | Your machine (SQLite and Chroma) | No; a team pilot is announced | Apache-2.0 |
 | [Basic Memory](https://basicmemory.com/) | People who want memory they can read as Markdown | The agent writes Markdown notes over MCP | Local Markdown files; optional cloud sync | Shared workspaces on its paid Team and Business plans | AGPL-3.0 |
 | [Mem0](https://mem0.ai/) | AI apps that remember their end users; plugins for Claude Code, Codex, Cursor and OpenCode | Facts and preferences extracted from conversations | Managed platform, or self-hosted | Its Claude Code plugin keeps one pool per repository | Apache-2.0 |
@@ -266,8 +266,8 @@ Institutional engineering memory for teams and their coding agents: a persistent
 ### How do I add memory to Claude Code, Codex or Cursor?
 Run `npx -y recallium@latest install`. It detects the agents on your machine, signs you in once and connects each one. Per-client guides are in the [docs](https://docs.recallium.ai/guides/configure-ides).
 
-### Does Recallium record my sessions automatically?
-No. Your agent saves what matters (the decision, the root cause, the fix, the rule) through Recallium's MCP tools as the work lands, guided by the instructions the installer adds. Hooks send edit metadata so each memory links to its files and commit; they never send source file contents. Tools such as claude-mem take the other approach and capture whole sessions.
+### Does Recallium capture automatically?
+Yes, at the point of creation. The installer adds Recallium's guidance and hooks to each agent, so the agent doing the work saves what matters (the decision, the alternatives it rejected, the root cause, the fix, the rule) as it lands, without you asking. It does not record whole sessions: only what the agent saves is stored, and the hooks send edit metadata so each memory links to its files and commit, never source file contents. Tools such as claude-mem take the other approach and capture whole sessions.
 
 ### Can a team using Claude Code and Cursor share one memory?
 Yes. On Starter and Pro, share a project with your team and every teammate's agent reads and writes the same memory, in Claude Code, Cursor, Codex, Copilot or any MCP client. Roles (Owner, Co-owner, Member, Viewer) decide who writes and who only reads. See [Teams and roles](#teams-and-roles).
