@@ -267,7 +267,7 @@ Institutional engineering memory for teams and their coding agents: a persistent
 Run `npx -y recallium@latest install`. It detects the agents on your machine, signs you in once and connects each one. Per-client guides are in the [docs](https://docs.recallium.ai/guides/configure-ides).
 
 ### Does Recallium capture automatically?
-Yes. Install Recallium and keep working your usual way: your agents keep what matters (the decision, the alternatives they rejected, the root cause, the fix, the rule) as it lands, without you asking. It does not record whole sessions: only what your agents keep is stored, linked to its files and commit, and source file contents are never sent. Tools such as claude-mem take the other approach and capture whole sessions.
+Yes. Install Recallium and keep working your usual way: your agents keep what matters (the decision, the alternatives they rejected, the root cause, the fix, the rule) as it lands, without you asking. In a coding agent there is nothing else to do, and a new repository gets its project automatically. In a chat app such as Claude Desktop or ChatGPT, ask once to activate Recallium; after that it works on its own. It does not record whole sessions: only what your agents keep is stored, linked to its files and commit, and source file contents are never sent. Tools such as claude-mem take the other approach and capture whole sessions.
 
 ### Can a team using Claude Code and Cursor share one memory?
 Yes. On Starter and Pro, share a project with your team and every teammate's agent reads and writes the same memory, in Claude Code, Cursor, Codex, Copilot or any MCP client. Roles (Owner, Co-owner, Member, Viewer) decide who writes and who only reads. See [Teams and roles](#teams-and-roles).
